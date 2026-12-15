@@ -1,15 +1,9 @@
-name: 欢迎yml测试
+# This is a basic workflow to help you get started with Actions
+
+name: "创建欢迎"
 on:
   pull_request:
     types: [opened]
+    
 permissions:
   pull-requests: write
-jobs:
-  welcome:
-    name: Post welcome comment
-    runs-on: ubuntu-latest
-    steps:
-      - run: gh pr comment "$PR_URL" --body "欢迎使用github action!"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
